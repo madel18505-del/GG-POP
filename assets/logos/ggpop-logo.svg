@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 48" width="210" height="48" role="img" aria-label="GG POP">
+  <g shape-rendering="crispEdges" transform="translate(2,2) scale(0.68)">
+    <rect x="28" y="4" width="8" height="6" fill="#FF6B5A"/>
+    <rect x="30" y="10" width="4" height="6" fill="#7948D5"/>
+    <rect x="10" y="16" width="44" height="36" fill="#100D20"/>
+    <rect x="12" y="18" width="40" height="32" fill="#C7F53C"/>
+    <rect x="6" y="26" width="6" height="14" fill="#C7F53C"/>
+    <rect x="52" y="26" width="6" height="14" fill="#C7F53C"/>
+    <rect x="18" y="24" width="28" height="20" fill="#100D20"/>
+    <rect x="23" y="30" width="4" height="6" fill="#C7F53C"/>
+    <rect x="37" y="30" width="4" height="6" fill="#C7F53C"/>
+    <rect x="29" y="36" width="6" height="3" fill="#C7F53C"/>
+    <rect x="18" y="52" width="10" height="6" fill="#7948D5"/>
+    <rect x="36" y="52" width="10" height="6" fill="#7948D5"/>
+  </g>
+  <text x="54" y="34" font-family="'Space Grotesk', 'Arial Black', sans-serif" font-weight="900" font-size="30" letter-spacing="-1.2" fill="#FFFFFF">GG POP</text>
+</svg>

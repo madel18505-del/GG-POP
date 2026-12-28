@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GG POP — Digital Games, Creative Software &amp; Collectible Figures</title>
+  <meta name="description" content="GG POP is your retro gaming marketplace for digital games, legitimate creative software, and display-worthy vinyl pop collectibles." />
+  <link rel="icon" type="image/svg+xml" href="assets/characters/ggpop-mascot.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700;800&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ======================= INTRO LOADING SCREEN & MINI-GAME ======================= -->
+  <div id="introOverlay" class="intro-overlay hidden" role="dialog" aria-modal="true" aria-label="GG POP Arcade Intro">
+    <div class="intro-card">
+      <div class="intro-top-bar">
+        <span class="eyebrow">● ARCADE BOOT / V2.6</span>
+        <button id="introSkipBtn" class="btn btn-dark btn-sm" type="button">Skip Intro →</button>
+      </div>
+
+      <div class="intro-logo-row">
+        <img src="assets/characters/ggpop-mascot.svg" alt="GG POP Mascot" />
+        <span>GG POP</span>
+      </div>
+      <div class="intro-blink">INSERT COIN TO START</div>
+
+      <div class="intro-progress-wrap" aria-label="Loading progress">
+        <div id="introProgressFill" class="intro-progress-fill"></div>
+      </div>
+
+      <div class="arcade-canvas-wrap">
+        <div class="arcade-hud">
+          <span class="score">SCORE: <strong id="gameScore">0</strong></span>
+          <span class="high">HI: <strong id="gameHighScore">0</strong></span>
+          <span class="lives">LIVES: <strong id="gameLives">♥♥♥</strong></span>
+        </div>
+        <canvas id="arcadeCanvas" width="560" height="280"></canvas>
+        <div id="arcadeStartOverlay" class="arcade-overlay-msg">
+          <h3>COIN CATCH</h3>
+          <p>Move with ← → or A / D · Space to dash · Catch coins &amp; dodge glitches!</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <button id="pressStartBtn" class="btn btn-lime btn-sm" type="button">PRESS START ▶</button>
+            <button id="enterStoreQuickBtn" class="btn btn-outline btn-sm" type="button">Enter Store</button>
+          </div>
+        </div>
+        <div id="arcadeGameOverOverlay" class="arcade-overlay-msg hidden">
+          <h3>GAME OVER</h3>
+          <p id="gameOverSummary">Final Score: 0</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <button id="restartGameBtn" class="btn btn-lime btn-sm" type="button">Play Again ↺</button>
+            <button id="enterAfterGameBtn" class="btn btn-outline btn-sm" type="button">Enter Store →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="touch-controls">
+        <button id="touchLeftBtn" class="touch-btn" type="button" aria-label="Move Left">◀ LEFT</button>
+        <button id="touchDashBtn" class="touch-btn" type="button" aria-label="Dash">⚡ DASH</button>
+        <button id="touchRightBtn" class="touch-btn" type="button" aria-label="Move Right">RIGHT ▶</button>
+      </div>
+
+      <div class="intro-footer-row">
+        <label class="intro-remember">
+          <input id="skipIntroCheckbox" type="checkbox" />
+          <span>Skip intro on future visits</span>
+        </label>
+        <button id="introMuteBtn" class="btn btn-dark btn-sm" type="button">🔊 SFX On</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= ANNOUNCEMENT BAR ======================= -->
+  <div id="announceBar" class="announce-bar">
+    ✦ <span id="announceText" style="opacity:1;margin:0 4px;">PLAYER ONE, YOU'RE IN. / INSTANT DELIVERY ON DIGITAL TITLES</span>
+  </div>
+
+  <!-- ======================= HEADER ======================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="GG POP Home">
+        <img src="assets/characters/ggpop-mascot.svg" alt="" />
+        <span>GG POP</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" data-nav="home" href="#home">Home</a>
+        <a class="nav-link" data-nav="games" href="#games">Games</a>
+        <a class="nav-link" data-nav="software" href="#software">Software</a>
+        <a class="nav-link" data-nav="figures" href="#figures">Pop Figures</a>
+        <a class="nav-link" data-nav="about" href="#about">About</a>
+        <a class="nav-link" data-nav="support" href="#support">Support</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="icon-btn" type="button" title="Toggle Arcade Sound" aria-label="Toggle Sound">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <button id="openSearchBtn" class="icon-btn" type="button" aria-label="Search catalog" title="Search (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <a class="icon-btn" href="#wishlist" aria-label="Wishlist" title="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-4.5-9.5-9C.7 8.4 3 4.5 7 4.5c2 0 3.7 1.1 5 2.7 1.3-1.6 3-2.7 5-2.7 4 0 6.3 3.9 4.5 7.5-2.5 4.5-9.5 9-9.5 9z"/></svg>
+          <span id="wishBadge" class="badge-count" style="display:none;background:#FF5D7A;color:#fff;">0</span>
+        </a>
+        <a class="icon-btn" id="accountBtn" href="#login" aria-label="Account" title="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </a>
+        <button id="openCartBtn" class="icon-btn" type="button" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+          <span id="cartBadge" class="badge-count">0</span>
+        </button>
+        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav">
+      <div class="mobile-nav-links">
+        <a class="nav-link" data-nav="home" href="#home">Home</a>
+        <a class="nav-link" data-nav="games" href="#games">Games</a>
+        <a class="nav-link" data-nav="software" href="#software">Software</a>
+        <a class="nav-link" data-nav="figures" href="#figures">Pop Figures</a>
+        <a class="nav-link" data-nav="about" href="#about">About Us</a>
+        <a class="nav-link" data-nav="support" href="#support">Support</a>
+        <a class="nav-link" data-nav="wishlist" href="#wishlist">Wishlist</a>
+        <a class="nav-link" data-nav="login" href="#login">Account / Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================= MAIN APP VIEW ======================= -->
+  <main id="appRoot"></main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#home" style="margin-bottom:10px;">
+            <img src="assets/characters/ggpop-mascot.svg" alt="GG POP" />
+            <span>GG POP</span>
+          </a>
+          <p style="color:var(--muted);font-size:14px;margin:6px 0 12px;">Good games. Good loot.</p>
+          <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--lime);">
+            <span class="status-dot"></span>ONLINE / READY TO PLAY
+          </div>
+          <p style="color:var(--muted-2);font-size:11px;margin:14px 0 0;max-width:300px;">
+            Independent demo marketplace. GG POP is not officially affiliated with Steam, Epic Games, GOG, Autodesk, Adobe, Microsoft, or Funko.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#games">Games</a></li>
+            <li><a href="#software">Software</a></li>
+            <li><a href="#figures">Pop Figures</a></li>
+            <li><a href="#offers">Special Offers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>GG POP</h4>
+          <ul>
+            <li><a href="#about">About us</a></li>
+            <li><a href="#support">Support</a></li>
+            <li><a href="#login">My account</a></li>
+            <li><button id="replayIntroBtn" type="button">Replay Arcade Intro</button></li>
+            <li><a href="admin.html">Admin Console</a></li>
+          </ul>
+        </div>
+
+        <div class="loot-mail-card">
+          <h3>Loot mail.</h3>
+          <p>New drops, deals, and high scores.</p>
+          <form id="newsletterForm" class="loot-mail-form">
+            <input id="newsletterEmail" type="email" placeholder="Your email address" required aria-label="Email address" />
+            <button type="submit">Join ↗</button>
+          </form>
+          <div id="newsletterMsg" style="font-size:12px;color:var(--lime);margin-top:8px;display:none;"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 GG POP · Demo Storefront</span>
+        <div class="footer-bottom-links">
+          <a href="#about">Privacy</a>
+          <a href="#about">Terms</a>
+          <a href="#support">Refund policy</a>
+        </div>
+        <span style="font-family:var(--font-mono);">USD · ENGLISH</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= SEARCH OVERLAY ======================= -->
+  <div id="searchOverlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="Search GG POP">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Search games, software, pop figures..." autocomplete="off" />
+        <button id="closeSearchBtn" class="btn btn-dark btn-sm" type="button">ESC</button>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- ======================= CART DRAWER ======================= -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping bag">
+    <div class="drawer-head">
+      <h3>Your loot bag</h3>
+      <button id="closeCartBtn" class="icon-btn" type="button" aria-label="Close bag">✕</button>
+    </div>
+    <div id="cartDrawerBody" class="drawer-body"></div>
+    <div id="cartDrawerFoot" class="drawer-foot"></div>
+  </aside>
+
+  <!-- ======================= TOASTS ======================= -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Scripts (relative paths, no build step required) -->
+  <script src="js/storage.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

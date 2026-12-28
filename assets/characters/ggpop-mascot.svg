@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="crispEdges" role="img" aria-label="GG POP Mascot">
+  <!-- Antenna -->
+  <rect x="28" y="4" width="8" height="6" fill="#FF6B5A"/>
+  <rect x="30" y="2" width="4" height="2" fill="#FFB3A7"/>
+  <rect x="30" y="10" width="4" height="6" fill="#7948D5"/>
+  <!-- Outer dark outline -->
+  <rect x="10" y="16" width="44" height="36" fill="#100D20"/>
+  <!-- Main cube neon lime body -->
+  <rect x="12" y="18" width="40" height="32" fill="#C7F53C"/>
+  <!-- Top & side highlight -->
+  <rect x="12" y="18" width="40" height="4" fill="#DCFF70"/>
+  <rect x="12" y="46" width="40" height="4" fill="#9BCC1F"/>
+  <!-- Ears / side nubs -->
+  <rect x="6" y="26" width="6" height="14" fill="#C7F53C"/>
+  <rect x="8" y="28" width="2" height="10" fill="#5526A8"/>
+  <rect x="52" y="26" width="6" height="14" fill="#C7F53C"/>
+  <rect x="54" y="28" width="2" height="10" fill="#5526A8"/>
+  <!-- Screen bezel -->
+  <rect x="18" y="24" width="28" height="20" fill="#1C1633"/>
+  <rect x="20" y="26" width="24" height="16" fill="#100D20"/>
+  <!-- Happy pixel eyes -->
+  <rect x="23" y="30" width="4" height="6" fill="#C7F53C"/>
+  <rect x="37" y="30" width="4" height="6" fill="#C7F53C"/>
+  <!-- Cute pixel mouth -->
+  <rect x="29" y="36" width="6" height="3" fill="#C7F53C"/>
+  <!-- Pixel feet -->
+  <rect x="18" y="52" width="10" height="6" fill="#7948D5"/>
+  <rect x="36" y="52" width="10" height="6" fill="#7948D5"/>
+  <rect x="16" y="56" width="12" height="4" fill="#100D20"/>
+  <rect x="36" y="56" width="12" height="4" fill="#100D20"/>
+</svg>
